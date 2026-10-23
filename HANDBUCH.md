@@ -3,7 +3,7 @@
 Textspur verwandelt Aufzeichnungen in lesbaren Text. Alles läuft auf dem eigenen
 Rechner, ohne Cloud und ohne Konto.
 
-Dieses Handbuch beschreibt Version 1.2.1.
+Dieses Handbuch beschreibt Version 1.3.0 für Windows und macOS.
 
 ---
 
@@ -48,8 +48,13 @@ Es verarbeitet fertige Dateien.
 
 Auf einer gewöhnlichen Büro-CPU braucht ein Lauf ungefähr so lange wie die
 Aufnahme selbst, gemessen etwa das 1,1-fache mit Sprechertrennung. Eine Stunde
-Aufzeichnung ist also nach gut einer Stunde fertig. Ein Grafikprozessor wird
-nicht benötigt und auch nicht genutzt.
+Aufzeichnung ist also nach gut einer Stunde fertig. Unter Windows wird kein
+Grafikprozessor benötigt und auch keiner genutzt.
+
+Auf einem Mac mit Apple-Chip (M1 und neuer) rechnet Textspur auf der
+Grafikeinheit und ist deutlich schneller: Gemessen auf einem Mac mini M2 Pro mit
+`large-v3` und Sprechertrennung brauchte eine 66-Minuten-Besprechung gut
+15 Minuten, eine Besprechung von knapp drei Stunden rund 40 Minuten.
 
 ---
 
@@ -70,6 +75,30 @@ weiter. Wer sichergehen will, prüft die Prüfsumme aus dem Release:
 certutil -hashfile Textspur-<Version>-Setup.exe SHA256
 ```
 
+### Auf dem Mac
+
+Für Macs gibt es `Textspur-<Version>-macOS-AppleSilicon.dmg`. Doppelklick öffnet
+ein Fenster mit Textspur und dem Ordner Programme; Textspur auf Programme ziehen,
+fertig. Danach startet Textspur wie jedes Programm, am schnellsten mit ⌘ +
+Leertaste und „Textspur“.
+
+Die Mac-Version ist **noch nicht von Apple beglaubigt** (notarisiert). macOS
+verweigert deshalb den ersten Start mit dem Hinweis, die App könne nicht geöffnet
+werden. So geht es weiter:
+
+1. Die Meldung mit „Fertig“ schließen.
+2. **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und ganz nach unten
+   scrollen.
+3. Bei „Textspur wurde blockiert“ auf **Dennoch öffnen** klicken und mit dem
+   Passwort bestätigen.
+
+Das ist nur einmal nötig. Ein Rechtsklick auf die App und „Öffnen“ reicht seit
+macOS 15 nicht mehr.
+
+Für die eingebettete Videovorschau braucht Textspur den VLC-Player
+([videolan.org](https://www.videolan.org)), installiert im Ordner Programme.
+Ohne VLC läuft alles andere normal.
+
 ### Was Textspur zusätzlich braucht
 
 | Werkzeug | Wofür | Wie es dazukommt |
@@ -79,16 +108,18 @@ certutil -hashfile Textspur-<Version>-Setup.exe SHA256
 | Hugging-Face-Token | Sprechertrennung | kostenlos, siehe unten |
 | Tesseract | Text auf erfassten Folien lesen | optional, `winget install UB-Mannheim.TesseractOCR` |
 
-**ffmpeg** ist die einzige Voraussetzung, die wirklich vorhanden sein muss. Die
-Voraussetzungsseite des Installers prüft das und bietet an, es per winget
-nachzuinstallieren. Wer es lieber selbst verwaltet, legt es in den `PATH` oder
-trägt den vollen Pfad in den Einstellungen ein.
+**ffmpeg** ist die einzige Voraussetzung, die wirklich vorhanden sein muss.
+Unter Windows prüft die Voraussetzungsseite des Installers das und bietet an, es
+per winget nachzuinstallieren. Auf dem Mac lädt Textspur ffmpeg beim ersten Lauf
+zusammen mit WhisperX selbst; ein vorhandenes (etwa über Homebrew) hat Vorrang.
+Wer es lieber selbst verwaltet, legt es in den `PATH` oder trägt den vollen Pfad
+in den Einstellungen ein.
 
 **WhisperX** muss man nicht selbst installieren. Beim ersten Lauf fragt Textspur,
 ob es eine eigene Umgebung einrichten soll, und lädt dann Python 3.12 samt
-WhisperX nach `%LocalAppData%\Textspur\runtime`. Das ist ein einmaliger Download
-von knapp einem Gigabyte. Wer bereits ein Python mit WhisperX hat, trägt dessen
-Pfad in den Einstellungen ein und überspringt das.
+WhisperX nach `runtime` im Datenordner (Abschnitt 12). Das ist ein einmaliger
+Download von knapp einem Gigabyte. Wer bereits ein Python mit WhisperX hat,
+trägt dessen Pfad in den Einstellungen ein und überspringt das.
 
 ---
 
@@ -135,7 +166,9 @@ Rechts über der Tabelle sitzt der Schalter **Batch-Modus**.
 eigenen Transkript mit eigenem Ordner und eigenem Namen. Jede fertige Datei wird
 sofort grün hinterlegt und steht im Sprecher-Tab zur Bearbeitung bereit, während
 die übrigen noch laufen. Fällt eine Datei aus, laufen die übrigen weiter; die
-gescheiterte bleibt rot markiert in der Liste stehen.
+gescheiterte bleibt rot markiert in der Liste stehen. Eine Datei, die während des Laufs
+aus der Tabelle entfernt wird, überspringt der Batch, ohne sie als Fehler zu
+zählen.
 
 **Zusammenfassen** ist die Ausnahme. Alle Aufnahmen werden zu **einem**
 Transkript verkettet, sinnvoll etwa bei einer Sitzung, die in mehreren Dateien
@@ -149,6 +182,7 @@ erkennt man, in welchem Modus man ist.
 |---|---|
 | Datei | Der Dateiname. Grün hinterlegt mit Haken: fertig transkribiert und im Sprecher-Tab bearbeitbar. Ein rotes Warnzeichen bedeutet, dass diese Datei beim letzten Lauf gescheitert ist; der Tooltip nennt den Grund. |
 | Export-Name | Der Basisname für Ordner und Dateien. Leer heißt: der Dateiname wird genommen. |
+| Sprache | Die Sprache der Aufnahme, vorbelegt mit dem Standard aus den Einstellungen. Ein Klick öffnet die Auswahl: eine Sprache oder **gemischt** (siehe unten). |
 | Länge, Format, Größe | Aus der Datei ausgelesen. Steht dort „n/a", fehlt ffprobe. |
 | Audio | Nur die Tonspur behalten. **Die einzige Aktion, die etwas löscht.** |
 | Kopie | Das Original am Platz lassen statt es in den Job-Ordner zu verschieben. |
@@ -171,6 +205,30 @@ erst, wenn die Tonspur nachweislich geschrieben wurde, sie ist pro Datei zu
 wählen, und vor dem Start nennt eine Rückfrage die betroffenen Dateien
 namentlich. Nach jedem Lauf springt die Einstellung auf den sicheren Standard
 zurück.
+
+### Aufnahmen mit mehreren Sprachen
+
+Mit einer festen Sprache transkribiert Whisper **alles** in dieser Sprache.
+Passagen in einer anderen Sprache werden dabei stillschweigend übersetzt,
+ausgelassen oder durch Unsinn ersetzt — oft durch Wörter aus der Begriffsliste,
+die sich endlos wiederholen. Für solche Aufnahmen gibt es in der Spalte
+**Sprache** die Einstellung **gemischt**, in zwei Varianten:
+
+**Mehrere feste Sprachen ankreuzen** (z. B. `de` und `en`): Textspur
+transkribiert die Aufnahme einmal je Sprache und übernimmt dann für jeden
+Abschnitt die Fassung, deren Wörter akustisch am besten zum Gesagten passen.
+Übersetzter Text passt schlecht zur Tonspur und verliert dabei. Das ist die
+zuverlässigere Variante, kostet aber je Sprache eine volle Laufzeit.
+
+**`auto` ankreuzen:** Ein einziger Lauf; die Sprache wird für jeden
+Sprachabschnitt (einige Sekunden bis 15 Sekunden) einzeln erkannt. Das ist
+schneller, aber wechselt die Sprache mitten in einem Abschnitt, gilt für den
+ganzen Abschnitt eine Sprache, und kurze Einwürfe können verloren gehen.
+
+Im fertigen Transkript ist bei jedem Segment vermerkt, in welcher Sprache es
+erkannt wurde. Die Auswahl bleibt nach dem Lauf stehen. **Als Standard für neue
+Dateien** im Auswahlfenster macht sie zum Standard; derselbe Standard lässt sich
+in den Einstellungen ändern.
 
 ---
 
@@ -219,9 +277,12 @@ Aufnahmen. Was pro Aufnahme unterschiedlich sein kann, steht in der Tabelle.
 und deutlich langsamer. Für ernsthafte Arbeit ist es die richtige Wahl; die
 kleinen Modelle taugen zum Ausprobieren.
 
-**Quellsprache** — eine feste Sprache ist schneller und zuverlässiger als `auto`.
-Bei `auto` erkennt Whisper die Sprache selbst, was Zeit kostet und in seltenen
-Fällen danebengeht.
+**Quellsprache** — der Standard für neue Zeilen der Tabelle; pro Aufnahme lässt
+er sich in der Spalte „Sprache“ ändern. Eine feste Sprache ist schneller und
+zuverlässiger als `auto`. Bei `auto` erkennt Whisper die Sprache einmal aus den
+ersten 30 Sekunden, was Zeit kostet und bei Aufnahmen, die in einer anderen
+Sprache beginnen, danebengeht. Für Aufnahmen mit mehreren Sprachen gibt es
+**gemischt** (Abschnitt 4, „Aufnahmen mit mehreren Sprachen“).
 
 **Stapelgröße** — wie viele Audio-Abschnitte gleichzeitig verarbeitet werden. Auf
 der CPU bringt ein höherer Wert kaum Tempo, kostet aber Speicher. Gemessen an
@@ -237,6 +298,14 @@ Auf einem knappen Rechner lohnt das Heruntergehen. Bricht ein Lauf mit einer
 Speichermeldung ab, wiederholt Textspur die Datei ohnehin einmal automatisch mit
 Stapelgröße 1.
 
+**Erkennung auf der Grafikeinheit (mlx-whisper)** — nur auf Macs mit Apple-Chip
+sichtbar und dort standardmäßig an. Spracherkennung, Sprachabschnitts-Suche und
+Sprechertrennung laufen dann auf der Grafikeinheit statt auf der CPU, bei
+praktisch gleichem Ergebnis. Abschalten ist nur zum Vergleich sinnvoll.
+
+**Begriffsliste an die Erkennung übergeben** — standardmäßig aus, siehe
+Abschnitt 9.
+
 **Formate** — welche Dateien geschrieben werden: Untertitel als SRT und das
 Dokument als HTML lassen sich abschalten, JSON und TXT entstehen immer.
 
@@ -246,6 +315,13 @@ Dokument als HTML lassen sich abschalten, JSON und TXT entstehen immer.
 
 **Samples pro Sprecher** — wie viele Hörproben der Sprecher-Tab je Stimme
 anbietet.
+
+**Bekannte Personen** — die gemerkten Stimmen und Gesichter (Abschnitt 8). Jede
+Person lässt sich aufklappen: Gesichter erscheinen mit Vorschaubild, Herkunft und
+Datum, Stimmen mit Herkunft und Sprechdauer. Jede einzelne Probe lässt sich
+entfernen, etwa ein Gesicht, das unter dem falschen Namen gemerkt wurde, oder
+gleich die ganze Person. Darüber das Häkchen **Sprecher beim Transkribieren
+automatisch benennen** (standardmäßig aus).
 
 **Werkzeug-Pfade** — Python, ffmpeg und Tesseract, falls sie nicht im `PATH`
 liegen. Daneben der Knopf, mit dem Textspur seine eigene WhisperX-Umgebung
@@ -314,6 +390,48 @@ eindeutigen nicht reichen.
 tippen, zur nächsten Stimme. Der Name wird sofort gespeichert, es gibt keinen
 Speichern-Knopf.
 
+### Namen automatisch erkennen
+
+Der Knopf **Namen aus Video erkennen** trägt Namen in noch leere Felder ein. Er
+nutzt drei Quellen:
+
+- **Namensschilder im Teams-Video.** Teams schreibt den Namen unten links auf
+  jede Kachel, auch bei ausgeschalteter Kamera. Wer gerade spricht, bekommt einen
+  violetten Rahmen, und darüber ordnet Textspur Name und Stimme einander zu. Im
+  1:1-Anruf rahmt Teams niemanden; dann hilft die Stimme weiter (siehe unten).
+  Für die Schilder braucht es Tesseract.
+- **Gemerkte Stimmen.** Wer einmal gemerkt wurde, wird in späteren Aufnahmen an
+  der Stimme wiedererkannt, auch ganz ohne Video.
+- **Gemerkte Gesichter.** Sie zeigen, wer im Bild ist. Einem Sprecher lässt sich
+  ein Gesicht nicht zuordnen, aber ein schlecht lesbares Schild unter einem
+  bekannten Gesicht bekommt so den richtigen Namen. Sehr kleine Gesichter, etwa
+  die eigene Kamera-Kachel unten rechts, werden übergangen: sie sind zu klein
+  für eine verlässliche Erkennung.
+
+Bleiben am Ende genau ein Sprecher ohne Namen und genau ein Name im Bild übrig,
+gehören sie zusammen („per Ausschluss“). Das ist der typische 1:1-Anruf: die
+Stimme erkennt einen selbst, das Schild nennt das Gegenüber.
+
+Ein Eintrag von Hand wird nie überschrieben.
+
+### Personen merken
+
+**Personen merken** speichert die Stimmen aller benannten Sprecher und, wo ein
+Namensschild es belegt, deren Gesichter. Vorher zeigt ein Dialog Zeile für Zeile,
+was unter welchem Namen gespeichert wird; neue Personen sind gekennzeichnet.
+Stimmt ein Name nicht, abbrechen und das Feld korrigieren. Wer dasselbe
+Transkript ein zweites Mal merkt, ersetzt die früheren Proben daraus.
+
+Das sind biometrische Daten. Sie bleiben ausschließlich auf diesem Rechner und
+lassen sich in den Einstellungen unter **Bekannte Personen** prüfen und einzeln
+löschen. Bitte nur mit Einverständnis der Betroffenen.
+
+**Automatisch beim Transkribieren:** Mit dem Häkchen **Sprecher beim
+Transkribieren automatisch benennen** (Einstellungen, Bekannte Personen) sucht
+Textspur Schilder und Gesichter schon, während WhisperX läuft, und gleicht nach
+der Sprechertrennung die Stimmen ab. Das fertige Transkript trägt die Namen dann
+bereits. Gemerkt wird dabei nichts, das bleibt dem Knopf vorbehalten.
+
 ### Wenn eine Zuordnung nicht stimmt
 
 Ein Doppelklick auf eine Probenkarte öffnet den Grenzen-Editor. Dort lassen sich
@@ -338,9 +456,9 @@ der Name eines bereits erzeugten Transkripts ändern lässt.
 
 ## 9. Erkennung verbessern: die Begriffsliste
 
-Fachwörter, Abkürzungen und englische Fachbegriffe sind die typischen
-Stolperstellen. Die Begriffsliste im Tab **Begriffe** sagt WhisperX beim nächsten
-Lauf, welche Wörter es erwarten darf.
+Fachwörter, Abkürzungen, Namen und englische Fachbegriffe sind die typischen
+Stolperstellen. Die Begriffsliste im Tab **Begriffe** sorgt dafür, dass sie
+richtig geschrieben im Transkript stehen.
 
 Der Weg dorthin ist rückwärts gedacht, und das ist Absicht. Eine Liste im Voraus
 zu pflegen ist nicht zu leisten, denn man weiß vorher nicht, woran das Modell
@@ -364,23 +482,32 @@ landen nicht in der Liste, sondern rechts in der Übersicht der verworfenen
 Vorschläge, jeweils mit Begründung. Umgekehrt kommen Abkürzungen, Wörter mit
 Großschreibung im Inneren und alles mit Ziffern immer durch.
 
-**Bekannte Fehlerkennungen werden nach jedem Lauf ersetzt.** Die Liste ist für
-das Modell nur ein Hinweis, keine Garantie: Bei gleich klingenden Namen wie
-„Maike“ und „Meike“ entscheidet es von Lauf zu Lauf anders. Steht bei einem
+**Bekannte Fehlerkennungen werden nach jedem Lauf ersetzt.** Steht bei einem
 Begriff in der Spalte „Erkannt als“ die falsche Schreibweise, ersetzt Textspur sie
-deshalb nach dem Lauf im ganzen Transkript, bevor die Dateien geschrieben werden.
+nach dem Lauf im ganzen Transkript, bevor die Dateien geschrieben werden.
 Ersetzt werden nur ganze Wörter, unabhängig von Groß- und Kleinschreibung; das
 Live-Log nennt jede Ersetzung. Ist die falsche Schreibweise ein Alltagswort oder
 kürzer als drei Buchstaben, ersetzt Textspur sie nicht, weil sonst auch richtige
 Stellen überschrieben würden. Auch das steht im Log.
 
-Jeder Eintrag lässt sich abwählen, dann bleibt er gespeichert, geht aber nicht in
-den Lauf und wird auch nicht ersetzt. Oder löschen.
+**Vorsicht bei ähnlich klingenden Begriffen.** Gibt es zwei echte Begriffe, die
+gleich klingen (etwa zwei Firmennamen), ersetzt eine Regel jedes Vorkommen gleich
+und liegt an den Stellen falsch, an denen der andere gemeint war. Solche Stellen
+besser im Sprecher-Tab nachhören und von Hand korrigieren.
 
-**Der Platz im Modell ist begrenzt.** Passen nicht alle Begriffe hinein, gehen
-die mit den meisten Treffern zuerst mit. Textspur zählt nach jedem Lauf, welche
-Begriffe tatsächlich vorkamen. Was gesprochen wird, bleibt vorn; was nie
-auftaucht, rückt nach hinten, bleibt aber gespeichert.
+Jeder Eintrag lässt sich abwählen, dann bleibt er gespeichert, wird aber nicht
+ersetzt. Oder löschen.
+
+**Die Begriffe gehen standardmäßig nicht an die Erkennung.** Früher bekam
+Whisper die Liste als Vorlage mit. Das hat sich als schädlich erwiesen: Whisper
+hält die Vorlage für bereits gesagten Text. An einer dreistündigen Besprechung
+verschluckte der Lauf mit Liste rund 40 Passagen und schrieb an vier Stellen nur
+noch Begriffe aus der Liste in einer Schleife,
+während der Lauf ohne Liste dort den echten Text hatte. Unter **⚙ Einstellungen →
+Begriffsliste an die Erkennung übergeben** lässt sich das alte Verhalten wieder
+einschalten. Dann gilt: Der Platz im Modell ist begrenzt, und die Begriffe mit
+den meisten Treffern gehen zuerst mit. Textspur zählt nach jedem Lauf, welche
+Begriffe tatsächlich vorkamen.
 
 ---
 
@@ -424,15 +551,18 @@ ein eigener Satz Ausgabedateien.
 
 ## 12. Wo Textspur seine Daten ablegt
 
-Alles unter `%LocalAppData%\Textspur`:
+Alles unter `%LocalAppData%\Textspur`, auf dem Mac unter
+`~/Library/Application Support/Textspur` (im Finder: ⌘ + ⇧ + G und den Pfad
+eingeben):
 
 | Pfad | Inhalt |
 |---|---|
 | `settings.json` | die Einstellungen |
 | `vocabulary.json` | die Begriffsliste |
+| `people.json`, `people-faces\` | gemerkte Stimmen und Gesichter mit Vorschaubildern (biometrisch, nur lokal) |
 | `session.log` | das Protokoll der laufenden Sitzung, bei jedem Start neu |
 | `crash.log` | falls Textspur einmal abstürzt |
-| `runtime\` | die selbst eingerichtete WhisperX-Umgebung und die Modelle |
+| `runtime\` | die selbst eingerichtete WhisperX-Umgebung und die Modelle, auf dem Mac auch ffmpeg |
 | `tessdata\` | eigene Sprachdateien für Tesseract |
 
 Der Ordner `runtime` wird groß, meist mehrere Gigabyte. Dort liegen die
@@ -454,12 +584,21 @@ Sitzung; ein Neustart überschreibt die Datei.
 ### Häufige Fälle
 
 **„ffmpeg wurde nicht gefunden"** — ffmpeg fehlt oder liegt nicht im `PATH`.
-Entweder `winget install Gyan.FFmpeg` ausführen oder den vollen Pfad in den
-Einstellungen eintragen. Textspur bricht bewusst sofort ab, statt erst nach
+Unter Windows `winget install Gyan.FFmpeg` ausführen, auf dem Mac in den
+Einstellungen **WhisperX-Umgebung einrichten** klicken (lädt ffmpeg mit), oder
+den vollen Pfad in den Einstellungen eintragen. Textspur bricht bewusst sofort ab, statt erst nach
 minutenlangem Modell-Download zu scheitern.
 
 **„Keine funktionierende WhisperX-Umgebung"** — den Einrichtungsknopf in den
 Einstellungen verwenden oder den Pfad zu einem passenden Python eintragen.
+
+**„Fehler 448, nicht vertrauenswürdiger Bereitstellungspunkt"** — Windows
+verweigert der Programminstanz den Zugriff auf die eigene Python-Umgebung. Das
+kam vor, wenn Textspur direkt am Ende der Installation gestartet wurde;
+inzwischen startet sich Textspur in diesem Fall selbst kurz neu, und der
+Fehler tritt nicht mehr auf. Erscheint die Meldung trotzdem: Die Umgebung ist
+in Ordnung und wird nicht angefasst. Textspur schließen und über das Startmenü
+oder die Desktop-Verknüpfung neu starten.
 
 **Die Datei hat keine Tonspur** — Textspur prüft das vorher und lehnt ab. Ohne
 diese Prüfung liefe WhisperX durch und lieferte ein leeres Transkript.
@@ -485,7 +624,7 @@ werden.
 ### Fehler melden
 
 Als [Issue](https://github.com/Montinew/textspur/issues), bitte mit der
-Textspur-Version aus dem Info-Fenster, der Windows-Version und dem
+Textspur-Version aus dem Info-Fenster, der Windows- bzw. macOS-Version und dem
 Abschnitt aus dem Log. Der Log enthält keinen Hugging-Face-Token, er lässt sich
 also gefahrlos weitergeben.
 
