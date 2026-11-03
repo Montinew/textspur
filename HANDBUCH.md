@@ -3,7 +3,7 @@
 Textspur verwandelt Aufzeichnungen in lesbaren Text. Alles läuft auf dem eigenen
 Rechner, ohne Cloud und ohne Konto.
 
-Dieses Handbuch beschreibt Version 1.3.0 für Windows und macOS.
+Dieses Handbuch beschreibt Version 1.4.0 für Windows und macOS.
 
 ---
 
@@ -250,6 +250,13 @@ werden.
 Der fertige Text, nach Sprechern gegliedert, mit Suche. Ein Doppelklick auf eine
 Zeile springt im Abspieler an die passende Stelle.
 
+**📂 Transkript laden** öffnet fertige Transkripte wieder, eines oder viele auf
+einmal. Gewählt wird ein **Ordner**, keine Datei: entweder ein oder mehrere
+Job-Ordner (mehrere per Strg- bzw. ⌘-Klick) oder der Ordner, in dem die
+Job-Ordner liegen. Danach sieht alles aus wie nach einem Batch-Lauf: je Aufnahme
+eine grüne Zeile in der Tabelle, im Sprecher-Tab ein Umschalter zwischen den
+Transkripten. Ordner ohne Transkript nennt das Log.
+
 ### Sprecher
 
 Hier bekommen die erkannten Stimmen ihre Namen. Ausführlich in Abschnitt 8.
@@ -263,6 +270,52 @@ Ausführlich in Abschnitt 10.
 
 Fachwörter und Abkürzungen, die Textspur beim nächsten Lauf kennen soll.
 Ausführlich in Abschnitt 9.
+
+### Datei schneiden
+
+Kürzt eine Aufnahme vorne und hinten, etwa wenn das Stoppen der Aufzeichnung
+vergessen wurde, oder teilt sie in zwei Dateien. Zur Auswahl stehen die Dateien
+der Tabelle; über **Datei hinzufügen …** lässt sich auch eine andere Aufnahme
+schneiden. Die Wellenform lädt erst, wenn der Tab geöffnet wird, weil das bei
+langen Aufnahmen etwas dauert.
+
+Textspur schlägt Anfang und Ende aus dem Pegel vor: Als Sprache zählt, was über
+eine Minute hinweg mehrere Sekunden hörbar ist. Ein einzelner Systemton in einer
+sonst stillen halben Stunde verschiebt das Ende also nicht. Die beiden gelben
+Marker lassen sich in der Wellenform ziehen oder als Zeit eintippen. Das Mausrad
+zoomt, Umschalt+Ziehen verschiebt den Ausschnitt, ein Doppelklick zeigt wieder
+alles. **▶ Anhören** spielt die Sekunden hinter dem Anfang bzw. vor dem Ende.
+
+- **✂ Kürzen** schneidet zwischen den Markern heraus, was behalten wird.
+- **Teilen an der Abspielposition** macht aus der Aufnahme zwei Dateien
+  „… (Teil 1)“ und „… (Teil 2)“. Vorher in die Wellenform klicken, wo geteilt
+  werden soll. Mitten aus einer Datei schneidet Textspur bewusst nichts heraus:
+  dafür teilen und die Teile einzeln kürzen.
+
+Geschnitten wird **verlustfrei**, ohne neues Kodieren, deshalb dauert es auch bei
+großen Dateien nur Sekunden. Ein Video beginnt dadurch am letzten Keyframe vor
+dem Marker, also unter Umständen ein paar Sekunden früher. Die Rückfrage vor dem
+Übernehmen nennt den tatsächlichen Anfang. Verlustfreie Tonformate (FLAC, WAV)
+werden aufs Sample genau geschnitten.
+
+**Nur Ton behalten** (nur bei Videos) macht aus dem Ergebnis eine Tondatei (M4A)
+statt eines Videos. Das geht auch ohne zu kürzen. Eine 41-minütige
+Bildschirmaufnahme von 151 MB wurde so zu knapp 20 MB.
+
+**Original ersetzen** entscheidet, was mit der Quelldatei passiert:
+
+- **Aus** (Standard): Das Ergebnis entsteht als Kopie „… (gekürzt)“ neben dem
+  Original. Original und Transkripte bleiben unverändert.
+- **An**: Das Ergebnis überschreibt das Original, erst nachdem Textspur es
+  geprüft hat. Die Transkripte der Datei rücken mit: Zeiten, Wörter,
+  Übersetzungen und Folien werden um den entfernten Anfang verschoben, was
+  außerhalb liegt, fällt weg. Mit **Nur Ton behalten** wird das Video danach
+  gelöscht, und die Transkripte verweisen auf die Tondatei. **Der entfernte Teil
+  ist danach weg.**
+
+Den Standard für „Original ersetzen“ legen die Einstellungen fest. Gehört die Datei zu
+einem zusammengefassten Transkript aus mehreren Aufnahmen, lehnt Textspur das
+Ersetzen ab. Eine transkribierte Datei lässt sich nur als Kopie teilen.
 
 ---
 
@@ -322,6 +375,9 @@ Datum, Stimmen mit Herkunft und Sprechdauer. Jede einzelne Probe lässt sich
 entfernen, etwa ein Gesicht, das unter dem falschen Namen gemerkt wurde, oder
 gleich die ganze Person. Darüber das Häkchen **Sprecher beim Transkribieren
 automatisch benennen** (standardmäßig aus).
+
+**Datei schneiden** — ob beim Kürzen standardmäßig das Original ersetzt wird
+(Abschnitt 5, „Datei schneiden“). Standardmäßig aus, dann entsteht eine Kopie.
 
 **Werkzeug-Pfade** — Python, ffmpeg und Tesseract, falls sie nicht im `PATH`
 liegen. Daneben der Knopf, mit dem Textspur seine eigene WhisperX-Umgebung
@@ -414,6 +470,14 @@ Stimme erkennt einen selbst, das Schild nennt das Gegenüber.
 
 Ein Eintrag von Hand wird nie überschrieben.
 
+Findet das Bild keine Zuordnung, sagt das Log, warum: ein Name wurde nie gerahmt,
+er wurde gerahmt, ohne dass jemand sprach, oder der beste Kandidat lag knapp
+unter den Schwellen, mit den gemessenen Werten. Bildschirmtext, den Textspur für
+ein Schild hielt (Menüs, Dateidialoge, Platzhalter wie „Teilnehmer“), wird
+verworfen. Bei Webinaren, in denen die Präsentation das Bild füllt und der
+Sprecher nur selten gerahmt ist, genügen weniger gerahmte Bilder, wenn sie fast
+immer auf dieselbe Stimme fallen.
+
 ### Personen merken
 
 **Personen merken** speichert die Stimmen aller benannten Sprecher und, wo ein
@@ -450,7 +514,18 @@ Im Batch landet jedes Ergebnis im Umschalter oben im Sprecher-Tab, sobald die
 Datei fertig ist, nicht erst am Ende des Laufs. Man kann also die ersten Sprecher
 benennen, während die nächsten Aufnahmen noch transkribiert werden.
 Daneben steht das Feld für den Export-Namen. Das ist der einzige Ort, an dem sich
-der Name eines bereits erzeugten Transkripts ändern lässt.
+der Name eines bereits erzeugten Transkripts ändern lässt. Denselben Umschalter
+gibt es, wenn mehrere fertige Transkripte über **📂 Transkript laden** geöffnet
+wurden (Abschnitt 5).
+
+**👥 Stimmen in allen Transkripten erkennen** erscheint, sobald mehr als ein
+Transkript geladen ist. Der Knopf gleicht in allen Transkripten die Sprecher
+ohne Namen mit den gemerkten Stimmen ab und trägt die erkannten Namen ein.
+JSON, TXT, SRT und HTML werden an Ort und Stelle aktualisiert, ohne Umbenennung
+und ohne die Quelldatei anzufassen. Das Video wird dabei nicht ausgewertet. Pro
+Transkript dauert das rund 15 Sekunden, der Lauf lässt sich abbrechen. Am Ende
+listet Textspur auf, wo noch Sprecher offen sind. Sehr kurze Stimmen unter 1 %
+der Sprechzeit zählen nicht als offen, das sind Splitter der Sprechertrennung.
 
 ---
 
@@ -602,6 +677,13 @@ oder die Desktop-Verknüpfung neu starten.
 
 **Die Datei hat keine Tonspur** — Textspur prüft das vorher und lehnt ab. Ohne
 diese Prüfung liefe WhisperX durch und lieferte ein leeres Transkript.
+
+**Am Ende steht „Untertitelung des ZDF, 2020“** — eine typische Erfindung von
+Whisper in Stille oder bei Systemtönen. Textspur entfernt Segmente, die nur aus
+solchen bekannten Floskeln bestehen („Untertitel im Auftrag des ZDF“, „Vielen
+Dank fürs Zuschauen“ und ähnliche), schon nach dem Lauf. Ein Segment, in dem die
+Floskel nur ein Teil des Satzes ist, bleibt stehen. Ist danach am Ende viel
+Stille übrig, hilft der Tab **Datei schneiden**.
 
 **Ein Abbruch mit einer Speichermeldung** — Textspur wiederholt die Datei
 automatisch einmal mit Stapelgröße 1. Passiert es öfter, die Stapelgröße dauerhaft
