@@ -1,5 +1,7 @@
 # Textspur — Handbuch
 
+**Deutsch** · [English](MANUAL.en.md) · [Español](MANUAL.es.md) · [Polski](MANUAL.pl.md)
+
 Textspur verwandelt Aufzeichnungen in lesbaren Text. Alles läuft auf dem eigenen
 Rechner, ohne Cloud und ohne Konto.
 
@@ -126,7 +128,7 @@ trägt dessen Pfad in den Einstellungen ein und überspringt das.
 ## 3. Der erste Lauf
 
 1. Textspur starten.
-2. Im Tab **Quelle & Ausgabe** auf **Dateien wählen** und eine Aufnahme
+2. Im Tab **Quelle & Ausgabe** auf **Hinzufügen...** und eine Aufnahme
    auswählen.
 3. Oben in der Werkzeugleiste auf **▶ Transkription starten**.
 
@@ -329,7 +331,8 @@ die exportierten Dokumente. „Automatisch“ übernimmt die Sprache des
 Betriebssystems, wenn Textspur sie kennt, sonst Englisch. Die neue Sprache gilt
 ab dem nächsten Start. Das Protokoll (Live-Log, `session.log`) ist bei
 deutscher Oberfläche deutsch, sonst englisch, damit es sich zur Fehlersuche
-weitergeben lässt. Dieses Handbuch gibt es nur auf Deutsch.
+weitergeben lässt. Das Handbuch gibt es in denselben vier Sprachen; **❓ Hilfe**
+öffnet die Fassung in der Oberflächensprache.
 
 **Ausgabe-Verzeichnis** — wo die Job-Ordner entstehen.
 
@@ -386,7 +389,7 @@ automatisch benennen** (standardmäßig aus).
 **Datei schneiden** — ob beim Kürzen standardmäßig das Original ersetzt wird
 (Abschnitt 5, „Datei schneiden“). Standardmäßig aus, dann entsteht eine Kopie.
 
-**Werkzeug-Pfade** — Python, ffmpeg und Tesseract, falls sie nicht im `PATH`
+**Externe Tools** — Python, ffmpeg und Tesseract, falls sie nicht im `PATH`
 liegen. Daneben der Knopf, mit dem Textspur seine eigene WhisperX-Umgebung
 einrichtet.
 

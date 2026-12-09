@@ -5,6 +5,7 @@ Textspur transkribiert Audio- und Video-Dateien zu Text — komplett lokal auf d
 Textspur ist ein Werkzeug von [David Bachmann](https://david-bachmann.de).
 
 **➜ [Das Handbuch](HANDBUCH.md)** beschreibt Installation, Bedienung und alle Funktionen.
+Auch auf [English](MANUAL.en.md) · [Español](MANUAL.es.md) · [Polski](MANUAL.pl.md).
 
 ## Was Textspur kann
 
