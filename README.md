@@ -16,6 +16,7 @@ Textspur ist ein Werkzeug von [David Bachmann](https://david-bachmann.de).
 - **Dazulernen** — Fachbegriffe und Abkürzungen, die einmal korrigiert wurden, schreibt Textspur bei den nächsten Läufen richtig.
 - **Aufnahmen schneiden** — vergessenes Stoppen abschneiden oder eine Aufnahme teilen, verlustfrei und in Sekunden; auf Wunsch nur den Ton behalten. Vorhandene Transkripte rücken mit.
 - **Stapelverarbeitung** — beliebig viele Aufnahmen nacheinander; scheitert eine, laufen die übrigen weiter.
+- **Oberfläche in vier Sprachen** — Deutsch, Englisch, Spanisch und Polnisch; die exportierten Dokumente folgen der gewählten Sprache.
 - **Übersetzen** — optional über einen OpenAI-kompatiblen Endpunkt. Der einzige Schritt, bei dem Daten den Rechner verlassen, standardmäßig aus.
 
 ## Download

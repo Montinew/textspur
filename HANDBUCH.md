@@ -3,7 +3,7 @@
 Textspur verwandelt Aufzeichnungen in lesbaren Text. Alles läuft auf dem eigenen
 Rechner, ohne Cloud und ohne Konto.
 
-Dieses Handbuch beschreibt Version 1.4.0 für Windows und macOS.
+Dieses Handbuch beschreibt Version 1.5.0 für Windows und macOS.
 
 ---
 
@@ -323,6 +323,13 @@ Ersetzen ab. Eine transkribierte Datei lässt sich nur als Kopie teilen.
 
 Über **⚙ Einstellungen** oben rechts. Alles hier gilt global, also für alle
 Aufnahmen. Was pro Aufnahme unterschiedlich sein kann, steht in der Tabelle.
+
+**Sprache** — Deutsch, Englisch, Spanisch oder Polnisch für die Oberfläche und
+die exportierten Dokumente. „Automatisch“ übernimmt die Sprache des
+Betriebssystems, wenn Textspur sie kennt, sonst Englisch. Die neue Sprache gilt
+ab dem nächsten Start. Das Protokoll (Live-Log, `session.log`) ist bei
+deutscher Oberfläche deutsch, sonst englisch, damit es sich zur Fehlersuche
+weitergeben lässt. Dieses Handbuch gibt es nur auf Deutsch.
 
 **Ausgabe-Verzeichnis** — wo die Job-Ordner entstehen.
 
